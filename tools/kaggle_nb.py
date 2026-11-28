@@ -70,9 +70,12 @@ def bundle(notebook: nbformat.NotebookNode, name: str) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-def runner_cells(notebook: nbformat.NotebookNode, name: str, pip: list[str]) -> list:
+def runner_cells(notebook: nbformat.NotebookNode, name: str, pip: list[str], uninstall: list[str]) -> list:
     pip_line = f"subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', {', '.join(map(repr, pip))}])\n" \
         if pip else ""
+    if uninstall:  # e.g. torchao 0.10 in the Kaggle image breaks peft's LoRA injection
+        pip_line += (f"subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', "
+                     f"{', '.join(map(repr, uninstall))}])\n")
     setup = (f"{SETUP_TAG} unpack the project code of this commit into /kaggle/working/acv3\n"
              "import base64, io, zipfile, subprocess, sys\n"
              f"_BUNDLE = '{bundle(notebook, name)}'\n"
@@ -108,7 +111,7 @@ def cmd_push(args):
     kdir = BUILD / args.slug
     kdir.mkdir(parents=True, exist_ok=True)
     nb = parse_percent(src)
-    runner = nbformat.v4.new_notebook(cells=runner_cells(nb, src.stem, args.pip))
+    runner = nbformat.v4.new_notebook(cells=runner_cells(nb, src.stem, args.pip, args.uninstall))
     runner.metadata["kernelspec"] = nb.metadata["kernelspec"]
     nbformat.write(runner, kdir / "notebook.ipynb")
     meta = {"id": f"{USER}/{args.slug}", "title": args.slug, "code_file": "notebook.ipynb", "language": "python",
@@ -163,6 +166,7 @@ def main():
     p.add_argument("--datasets", nargs="*", default=[])
     p.add_argument("--kernels", nargs="*", default=[])
     p.add_argument("--pip", nargs="*", default=[])
+    p.add_argument("--uninstall", nargs="*", default=[])
     s = sp.add_parser("status")
     s.add_argument("--slug", required=True)
     q = sp.add_parser("pull")
