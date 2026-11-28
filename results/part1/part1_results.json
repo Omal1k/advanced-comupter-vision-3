@@ -1,0 +1,232 @@
+{
+  "splits": [
+    {
+      "split": "train",
+      "objects (refs)": 42404,
+      "phrases": 120624,
+      "images": 16994,
+      "phrases / image": 7.098034600447217,
+      "person share": 0.5003730600875448,
+      "words / phrase": 3.4915937126939913
+    },
+    {
+      "split": "val",
+      "objects (refs)": 3811,
+      "phrases": 10834,
+      "images": 1500,
+      "phrases / image": 7.222666666666667,
+      "person share": 0.5074764629868931,
+      "words / phrase": 3.5717186634668634
+    },
+    {
+      "split": "testA",
+      "objects (refs)": 1975,
+      "phrases": 5657,
+      "images": 750,
+      "phrases / image": 7.542666666666666,
+      "person share": 0.9321194979671203,
+      "words / phrase": 3.427258264097578
+    },
+    {
+      "split": "testB",
+      "objects (refs)": 1810,
+      "phrases": 5095,
+      "images": 750,
+      "phrases / image": 6.793333333333333,
+      "person share": 0.0,
+      "words / phrase": 3.6278704612365065
+    }
+  ],
+  "box_phrase_stats": {
+    "min box area (px\u00b2)": {
+      "train": 10820.4397,
+      "val": 11237.1588
+    },
+    "COCO-small/medium (<96\u00b2 px)": {
+      "train": 0.0,
+      "val": 0.0
+    },
+    "median rel. area": {
+      "train": 0.1575,
+      "val": 0.1525
+    },
+    "rel. area <5%": {
+      "train": 0.0168,
+      "val": 0.0205
+    },
+    "rel. area 5-10%": {
+      "train": 0.2412,
+      "val": 0.2466
+    },
+    "rel. area 10-20%": {
+      "train": 0.3626,
+      "val": 0.3653
+    },
+    "rel. area >20%": {
+      "train": 0.3794,
+      "val": 0.3675
+    },
+    "phrases with spatial word": {
+      "train": 0.6472,
+      "val": 0.6592
+    },
+    "phrases with left/right": {
+      "train": 0.4616,
+      "val": 0.4706
+    },
+    "median same-category objects": {
+      "train": 3.0,
+      "val": 4.0
+    }
+  },
+  "scene_caption_coverage": {
+    "train": 1.0,
+    "val": 1.0,
+    "testA": 1.0,
+    "testB": 1.0
+  },
+  "unit_tests": "11 passed in 1.11s",
+  "uniform_noise_acc_by_size": {
+    "\u03c3 = 8 px": {
+      "10-20%": 1.0,
+      "5-10%": 0.9993,
+      "<5%": 1.0,
+      ">20%": 1.0
+    },
+    "\u03c3 = 16 px": {
+      "10-20%": 0.9929,
+      "5-10%": 0.9543,
+      "<5%": 0.9099,
+      ">20%": 0.9992
+    },
+    "\u03c3 = 32 px": {
+      "10-20%": 0.765,
+      "5-10%": 0.5326,
+      "<5%": 0.3604,
+      ">20%": 0.9586
+    }
+  },
+  "val_blind": {
+    "constant_box": {
+      "box_norm": [
+        0.06833333333333336,
+        0.15583333333333332,
+        0.685,
+        0.9675
+      ],
+      "train_acc": 0.11082371667329885,
+      "acc@0.5": 0.10023998523167806,
+      "mean_iou": 0.22674980323725732,
+      "parse_fail_rate": 0.0
+    },
+    "keyword_boxes": {
+      "acc@0.5": 0.20029536643898838,
+      "mean_iou": 0.3230568267556735,
+      "boxes": {
+        "bottom": [
+          0.08000000000000002,
+          0.5612499999999999,
+          0.845,
+          0.9820833333333333
+        ],
+        "left": [
+          0.014999999999999986,
+          0.19041666666666668,
+          0.44166666666666665,
+          0.9429166666666666
+        ],
+        "middle": [
+          0.3210416666666666,
+          0.22479166666666683,
+          0.6689583333333333,
+          0.8985416666666667
+        ],
+        "other": [
+          0.17854166666666665,
+          0.17333333333333334,
+          0.7989583333333334,
+          0.98
+        ],
+        "right": [
+          0.5910416666666667,
+          0.22166666666666668,
+          1.0,
+          0.9516666666666667
+        ],
+        "top": [
+          0.16791666666666666,
+          0.014999999999999986,
+          0.7520833333333334,
+          0.44166666666666665
+        ]
+      }
+    },
+    "ci": [
+      {
+        "model": "constant box",
+        "Acc@0.5": 0.10023998523167806,
+        "binomial Wilson": "[0.0947, 0.1060]",
+        "width binomial": 0.011311673598015826,
+        "width Wald": 0.011310127809894127,
+        "width bootstrap phrases": 0.011168543474247727,
+        "bootstrap images": "[0.0907, 0.1101]",
+        "width bootstrap images": 0.019382350443203203,
+        "width ratio": 1.7134821187382079,
+        "design effect": 2.936020971235578
+      },
+      {
+        "model": "keyword boxes",
+        "Acc@0.5": 0.20029536643898838,
+        "binomial Wilson": "[0.1929, 0.2079]",
+        "width binomial": 0.015071278816894684,
+        "width Wald": 0.015072452661579527,
+        "width bootstrap phrases": 0.014862931511906957,
+        "bootstrap images": "[0.1868, 0.2139]",
+        "width bootstrap images": 0.027140044909265332,
+        "width ratio": 1.8007791667182043,
+        "design effect": 3.2428056072863103
+      }
+    ]
+  },
+  "mcnemar_keyword_vs_constant": {
+    "both": 741,
+    "only_a": 1429,
+    "only_b": 345,
+    "neither": 8319,
+    "n_discordant": 1774,
+    "acc_a": 0.20029536643898838,
+    "acc_b": 0.10023998523167806,
+    "p_value": 2.125637570886239e-156,
+    "paired_bootstrap_diff": {
+      "diff": 0.10005538120731032,
+      "lo": 0.08793334247370187,
+      "hi": 0.11232670303118875
+    }
+  },
+  "caption_reference_points": [
+    {
+      "dataset": "Flickr30k val",
+      "constant caption": "A man in a gray t-shirt is sitting on a rock in front of a waterfall.",
+      "const BLEU-4": 0.0918124653397385,
+      "const CIDEr": 0.04121422101625064,
+      "human BLEU-4": 0.18609363890831226,
+      "human CIDEr": 0.6497010721457842
+    },
+    {
+      "dataset": "COCO scene captions, RefCOCO val images",
+      "constant caption": "A group of people sitting on top of a wooden bench.",
+      "const BLEU-4": 0.09659439936868923,
+      "const CIDEr": 0.09388733303675253,
+      "human BLEU-4": 0.18516680877144087,
+      "human CIDEr": 0.8274242177606046
+    },
+    {
+      "dataset": "RefCOCO phrases (describe the object), val",
+      "constant caption": "guy on the left",
+      "const BLEU-4": 0.03484390618376396,
+      "const CIDEr": 0.2225257724051067,
+      "human BLEU-4": 0.08035211162691591,
+      "human CIDEr": 1.07348464153911
+    }
+  ]
+}

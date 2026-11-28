@@ -149,9 +149,12 @@ def run_queues(queues: dict, poll: int = 120):
         raise RuntimeError(bad)
 
 
+EXTRA = os.environ.get("VLM_EXTRA_OVERRIDES", "").split()  # empty on Kaggle; used only for local dry runs
+
+
 def train_cmd(run, out, *overrides):
     return [sys.executable, "-m", "vlm.train", "--config", str(ROOT / "configs" / f"{run}.yaml"), "--out", str(out),
-            "--set", *overrides]
+            "--set", *overrides, *EXTRA]
 
 
 def gpu_of(i):
@@ -288,7 +291,7 @@ plt.show()
 
 # %%
 def load_preds(r, split):
-    return pd.read_json(RES / r / f"preds_{split}.jsonl", lines=True).set_index("image_id")
+    return pd.read_json(RES / r / f"preds_{split}.jsonl", lines=True, dtype={"image_id": str}).set_index("image_id")
 
 
 pairs = [("p2_mine", "p2_baseline"), ("p2_mlp_only", "p2_baseline"), ("p2_mine", "p2_mlp_only")]
@@ -320,7 +323,7 @@ for r in RUNS:
 
 # %%
 P = {r: load_preds(r, "val") for r in RUNS}
-ids = P["p2_baseline"].index[[3, 50, 120, 333, 512, 777]]
+ids = P["p2_baseline"].index[[i % len(P["p2_baseline"]) for i in (3, 50, 120, 333, 512, 777)]]
 fig, axs = plt.subplots(2, 3, figsize=(16, 9.5))
 for a, iid in zip(axs.flat, ids):
     rec = next(x for x in data["val"] if x["image_id"] == iid)

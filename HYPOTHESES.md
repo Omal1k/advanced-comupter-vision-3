@@ -19,7 +19,18 @@ Every block: the hypothesis and the predicted outcome are written and committed 
   single constant box by a large, McNemar-significant margin (p < 0.01): ~47% of phrases contain *left/right*,
   which alone moves the box to one half of the image.
 
-**Result.** _(filled in after the Kaggle run)_
+**Result** (Kaggle run of notebook 01, `results/part1/part1_results.json`).
+- H1.1 ✔ — constant box (normalised `[0.068, 0.156, 0.685, 0.968]`, a large box covering the left-centre of the
+  image): train 11.1%, **val 10.0%** Acc@0.5, mean IoU 0.227.
+- H1.2 ✔ — bootstrap over images is **1.71×** (constant box) and **1.80×** (keyword boxes) wider than the Wilson
+  interval (design effect ≈ 3); the bootstrap over phrases reproduces the binomial width (0.0112 vs 0.0113). 78% of
+  val images have all their phrases hit or all miss with the constant box — that correlation is the cause.
+- H1.3 ✔ — keyword boxes: **val 20.0%** (twice the constant box) with text only; McNemar 1429 vs 345 discordant
+  phrases, p ≈ 1e-156; paired bootstrap difference +10.0 points [8.8, 11.2]. So "using the image" must be shown
+  against ~20%, not only ~10%: the phrase alone is worth 10 points.
+- Not predicted: RefCOCO has **no COCO-small objects at all** (min box 10.8k px², ≈3% of the image) — the objects were
+  filtered by size when the dataset was built; "small" can only mean small relative to the image. With uniform
+  32-px corner noise Acc@0.5 is 96% for boxes > 20% of the image but 36% for boxes < 5%.
 
 ---
 
