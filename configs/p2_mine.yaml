@@ -1,0 +1,26 @@
+# Part 2 - my version: pixel shuffle k=4 + LayerNorm + 2-layer MLP (GELU), 64 image tokens,
+# trained together with LoRA (r=16) on all linear layers of the LM.
+seed: 0
+data_seed: 0          # same example schedule for every version (= same data)
+model:
+  encoder: google/siglip2-base-patch16-512
+  lm: HuggingFaceTB/SmolLM2-360M-Instruct
+  connector: {type: ps_mlp, k: 4, hidden: 2048}
+  lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+data:
+  flickr_json: auto   # found under /kaggle/input (shtvkumar/karpathy-splits)
+  images_dir: auto    # found under /kaggle/input (eeshawn/flickr30k)
+  prompt: Describe this image in one sentence.
+train:
+  num_examples: 58000 # budget in (image, caption) examples, identical for all versions
+  batch_size: 32
+  lr: 1.0e-3          # connector learning rate (selected on val, see notebook 02)
+  lr_lora: 2.0e-4     # LoRA learning rate
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  min_lr_ratio: 0.1   # cosine decay to 10% of the peak
+  grad_clip: 1.0
+  eval_every: 300     # steps; val loss on one caption of each of the 1014 val images
+  val_images: 1014
+  eval_batch_size: 64
+  num_workers: 3

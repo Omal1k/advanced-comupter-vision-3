@@ -1,0 +1,13 @@
+torch>=2.3
+transformers>=4.50
+peft>=0.13
+datasets>=2.19
+numpy
+pandas
+scipy
+matplotlib
+pillow
+pyyaml
+pytest
+pycocoevalcap  # only for the cross-check test of BLEU/CIDEr
+nbformat       # tools/kaggle_nb.py

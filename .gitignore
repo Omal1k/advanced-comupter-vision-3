@@ -1,0 +1,10 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# model weights (kept on Kaggle as kernel outputs)
+*.pt
+*.safetensors
+*.bin
