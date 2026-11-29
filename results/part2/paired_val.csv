@@ -1,0 +1,4 @@
+A − B,Δ CIDEr,CIDEr 95% CI,Δ loss,loss 95% CI,share of images with lower loss (A)
+"mine (PS+MLP + LoRA) − baseline (PS+linear, conn. only)",0.047698191480157796,"[0.019, 0.077]",-0.10293957528257748,"[-0.108, -0.098]",0.8925049309664694
+"ablation (PS+MLP, conn. only) − baseline (PS+linear, conn. only)",0.02066418052627522,"[-0.005, 0.046]",-0.007789645141489281,"[-0.012, -0.004]",0.5207100591715976
+"mine (PS+MLP + LoRA) − ablation (PS+MLP, conn. only)",0.027034010953882585,"[0.001, 0.053]",-0.09514993014108819,"[-0.100, -0.091]",0.9142011834319527

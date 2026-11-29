@@ -1,0 +1,7 @@
+{
+  "budget_examples": 55000,
+  "throughput": {
+    "p2_baseline": 25.93211636683402,
+    "p2_mine": 20.645298044233737
+  }
+}

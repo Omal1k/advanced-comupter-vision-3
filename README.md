@@ -100,7 +100,83 @@ both and against these blind numbers.
 
 ## Part 2 — Build and align the VLM (`notebooks/02_build_and_align_vlm.ipynb`)
 
-_Results are filled in after the Kaggle run (see HYPOTHESES.md, block 2, committed before the runs)._
+### Model and interfaces
+`pixels (B,3,512,512) → SigLIP 2 (B,1024,768) → pixel shuffle k=4 (B,64,12288) → connector (B,64,960)` → the 64
+vectors replace 64 placeholder positions in the LM input embeddings. Prompt (SmolLM2 chat format, no system prompt):
+`<|im_start|>user\n[64 image tokens]Describe this image in one sentence.<|im_end|>\n<|im_start|>assistant\n` →
+caption + `<|im_end|>`; the loss is computed **only on the caption tokens and the closing `<|im_end|>`**.
+
+| version | connector | trained | trainable params | connector LR (val-selected) |
+|---|---|---|---|---|
+| baseline | PS k=4 + Linear(12288→960, no bias) | connector | 11.8M | 3e-3 |
+| ablation | PS k=4 + LayerNorm + MLP(12288→2048→960, GELU) | connector | 27.2M | 1e-3 |
+| **mine** | same MLP | connector + LoRA r=16, α=32 on q,k,v,o,gate,up,down | 35.8M | 1e-3 (LoRA 2e-4) |
+
+### Training protocol (same data, same budget)
+* Flickr30k Karpathy train (29,000 images × 5 captions). A deterministic schedule shared by all versions: each pass
+  visits every image once in a new order with a different caption.
+* **Budget: 55,000 examples** (1,719 steps × batch 32) for every version. GPU-minutes on one T4 (training only, val
+  passes excluded): baseline **34.6**, ablation **35.7**, mine **44.1** (LoRA costs +27.5% per example).
+* AdamW (β = 0.9/0.95), 3% warm-up, cosine decay to 10%, grad-clip 1.0, fp16 autocast + GradScaler.
+* **LR selection on val:** 200-step runs with connector LR ∈ {3e-4, 1e-3, 3e-3}, lowest val caption loss wins:
+
+  | LR | 3e-4 | 1e-3 | 3e-3 |
+  |---|---|---|---|
+  | baseline val loss | 2.605 | 2.560 | **2.552** |
+  | mine val loss | 2.538 | **2.537** | 2.586 |
+
+![training curves](results/part2/figures/training_curves.png)
+
+### Results
+Caption-token loss (teacher forcing, all 5 captions), greedy captions (≤ 40 tokens) vs 5 references, visual gaps =
+loss(condition) − loss(true image), text KL = KL(original LM ‖ trained LM) per token on 200 Alpaca prompts.
+
+| split | version | loss | BLEU-4 | CIDEr-D | gap other img | gap permuted tokens | gap zero img | gap no img | text KL |
+|---|---|---|---|---|---|---|---|---|---|
+| val | baseline | 2.201 | 0.281 | 0.683 | 1.331 | 0.008 | 0.876 | 1.438 | 0 |
+| val | ablation | 2.194 | 0.289 | 0.704 | 1.271 | 0.006 | 0.848 | 1.445 | 0 |
+| val | **mine** | **2.099** | **0.297** | **0.731** | 1.317 | 0.002 | 0.897 | 0.732 | 0.273 |
+| test | baseline | 2.188 | 0.284 | 0.701 | 1.364 | 0.008 | 0.896 | 1.453 | 0 |
+| test | ablation | 2.179 | 0.281 | 0.694 | 1.299 | 0.006 | 0.874 | 1.462 | 0 |
+| test | **mine** | **2.081** | **0.292** | **0.744** | 1.344 | 0.002 | 0.920 | 0.754 | 0.273 |
+
+Reference points (Part 1, Flickr30k val): best constant caption BLEU-4 0.092 / CIDEr-D 0.041; human
+leave-one-out 0.186 / 0.650.
+
+**Paired comparison on the same val images** (bootstrap over images, 95% CI):
+
+| A − B | Δ CIDEr-D | Δ loss | images with lower loss (A) |
+|---|---|---|---|
+| mine − baseline | **+0.048** [0.019, 0.077] | **−0.103** [−0.108, −0.098] | 89% |
+| ablation − baseline (connector effect) | +0.021 [−0.005, 0.046] | −0.008 [−0.012, −0.004] | 52% |
+| mine − ablation (LoRA effect) | +0.027 [0.001, 0.053] | −0.095 [−0.100, −0.091] | 91% |
+
+![visual gaps](results/part2/figures/visual_gaps.png)
+
+### What the numbers say
+* **Connector vs training the LM.** Of the −0.103-nat loss gain of my version, **~7% comes from the MLP connector and
+  ~93% from LoRA**; the connector alone gives a small, non-significant CIDEr gain (+2.1). With the same 64 tokens, a
+  better projection of the same features adds little — what a frozen LM lacks is the ability to adapt to the task.
+* **All versions use the image.** "Another image" raises the loss by ~1.3 nats/token for all three, and BLEU-4 with
+  another image drops to ~0.06. That gap is *not* larger with LoRA, so LoRA does not make the model read the image
+  better: it mostly improves the language side.
+* **LoRA learned the caption prior.** Without an image the frozen LM writes "The image depicts a serene, natural
+  landscape…" for every photo (BLEU-4 0), while the LoRA model writes a generic Flickr caption ("A man in a black
+  shirt and jeans is standing in front of a white wall.", BLEU-4 0.106 ≈ the constant-caption baseline). That is why
+  its "no image" gap halves — that gap measures the language prior as much as image use, so "another image" is the main test.
+* **The order of the image tokens barely matters** (permutation gap ≤ 0.008): for captions the LM treats the 64
+  tokens almost as a bag. Spatial tasks (Part 4) will need exactly the information this test shows is unused now.
+* **Price of LoRA: forgetting.** KL 0.27 nats/token on text-only prompts, top-1 agreement 79%, identical greedy
+  answers for 1% of prompts; answers become shorter and caption-like.
+* **Above "human" CIDEr.** All versions exceed the leave-one-out human score: greedy captions are consensus sentences,
+  and the human reference uses only 4 references.
+
+### Choice on val
+Rule fixed before the runs: highest val CIDEr-D (ties < 1 point → lower val loss). **Chosen: mine (PS + MLP + LoRA)**,
+val CIDEr-D 0.731 vs 0.683 (test, used once: 0.744 vs 0.701). The trainable weights are kept as an output of the
+Kaggle kernel `acv3-part2-align` (`results/part2/p2_mine/trainable.pt`) for the fine-tuning in Part 4.
+
+![examples](results/part2/figures/examples_val.png)
 
 ---
 

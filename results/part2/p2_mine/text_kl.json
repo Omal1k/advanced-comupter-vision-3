@@ -1,0 +1,34 @@
+{
+  "kl_per_token": 0.2727574949848839,
+  "top1_agreement": 0.7904224729042247,
+  "exact_match": 0.01,
+  "n_prompts": 200,
+  "n_tokens": 9042,
+  "examples": [
+    {
+      "prompt": "Suggest a new feature for Gmail",
+      "orig": "One new feature for Gmail could be the ability to create a \"Personalized\" or \"Custom\" folder. This folder would allow users to organize their emails into categories based on their preferences, such as work, personal, or family.",
+      "new": "A new feature for Gmail could be a \"Gmail for the Web\" which would allow users to access Gmail from a web browser."
+    },
+    {
+      "prompt": "Generate a sentence for \"The show must go on\".",
+      "orig": "The show must go on, even in the face of adversity.",
+      "new": "The show must go on."
+    },
+    {
+      "prompt": "Which policies should the government implement to reduce poverty in low-income countries?",
+      "orig": "To reduce poverty in low-income countries, the government should implement policies that promote economic growth, improve access to education and healthcare, and enhance social protection. Some potential policies include:\n\nImplementing a universal basic income (UBI)",
+      "new": "Implementing policies to reduce poverty in low-income countries can be a complex task, but some of the most effective strategies include:\n\n1. Providing financial assistance to low-income families. This can be achieved through various means such as grants"
+    },
+    {
+      "prompt": "Make a list of 5 assumptions of the normal distribution",
+      "orig": "Here are 5 assumptions of the normal distribution:\n\n1. **Independence of observations**: Each observation in the dataset is independent of the others. This means that the value of one observation does not influence the value of another observation.",
+      "new": "Here are 5 assumptions of the normal distribution:\n\n1. The data is normally distributed.\n2. The data is continuous.\n3. The data is measured on a continuous scale.\n4. The data is randomly sampled."
+    },
+    {
+      "prompt": "Classify the following statement: \"Air pollution has a negative effect on the environment.\"",
+      "orig": "The statement \"Air pollution has a negative effect on the environment\" is a statement of fact. It is a factual claim that can be verified or falsified through evidence and observation. The statement is not a value judgment or an opinion, but",
+      "new": "The statement is about the negative effect of air pollution on the environment."
+    }
+  ]
+}

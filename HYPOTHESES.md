@@ -72,4 +72,37 @@ Predictions (val, same budget):
 - **H2.7** My version is the one chosen on val (rule fixed in advance: highest val CIDEr-D; ties within 1 point →
   lower val loss).
 
-**Result.** _(filled in after the runs)_
+**Result** (Kaggle 2×T4, notebook 02, `results/part2/`). Budget: **55,000 examples** for every version (58k cap,
+reduced by the 45-GPU-minute rule at the measured 20.6 ex/s of my version). LR chosen on val: baseline 3e-3, MLP 1e-3.
+
+| val | loss | BLEU-4 | CIDEr-D | gap other | gap permute | gap zeros | gap none | text KL | GPU-min |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 2.201 | 0.281 | 0.683 | 1.331 | 0.008 | 0.876 | 1.438 | 0 | 34.6 |
+| ablation (MLP only) | 2.194 | 0.289 | 0.704 | 1.271 | 0.006 | 0.848 | 1.445 | 0 | 35.7 |
+| mine (MLP + LoRA) | **2.099** | **0.297** | **0.731** | 1.317 | 0.002 | 0.897 | 0.732 | 0.273 | 44.1 |
+
+- H2.1 ~ partly. Direction right, size smaller than predicted: Δloss = **−0.103** nats (predicted −0.15…−0.30),
+  BLEU-4 **+1.6** (in range), CIDEr-D **+4.8** [1.9, 7.7] (just below the +5…+15 range; paired bootstrap over images,
+  significant). 89% of val images get a lower loss.
+- H2.2 ✔ — the MLP connector alone moves the loss by only −0.008 (and CIDEr +2.1, CI [−0.5, 4.6], not significant):
+  **~93% of the loss gain comes from LoRA**, ~7% from the connector.
+- H2.3 ~ partly. ✔ "another image" gap is large (1.27–1.33 nats) for every version, so all of them read the image.
+  ✘ it is *not* larger for my version (1.32 vs 1.33). ✘ "no image" is the largest gap only for the frozen-LM
+  versions: with LoRA it halves (0.73), because LoRA moved the Flickr caption *style* into the LM — without an image
+  it now writes a generic Flickr caption ("A man in a black shirt and jeans is standing in front of a white wall.",
+  BLEU-4 0.106 ≈ the best constant caption 0.092), while the frozen LM writes "The image depicts a serene, natural
+  landscape…" (BLEU-4 0). ✔ permuted tokens: ≈0 (0.002–0.008), far below 0.15 — the LM uses the 64 tokens almost as
+  a bag; for captions the order carries no information it needs. ✘ zeros (0.85–0.90) is clearly weaker than another
+  image (1.3): a gray image still gives "some photo" statistics, a wrong photo gives confidently wrong content.
+- H2.4 ✘ — text drift is much larger than predicted: **KL 0.27 nats/token**, top-1 agreement 79%, identical greedy
+  answers for only 1% of 200 Alpaca prompts. Answers get shorter and more caption-like (e.g. "The show must go on."
+  instead of a full sentence): LoRA on all 7 projections of every layer for 1.7k steps is not a small change.
+- H2.5 ✔ — +27.5% GPU time per example (44.1 vs 34.6 min).
+- H2.6 ✘ — the captioners are *above* the human leave-one-out reference (CIDEr-D 0.68–0.73 vs 0.65, BLEU-4 0.28–0.30
+  vs 0.19). The reference is pessimistic (4 instead of 5 references) and greedy model captions are "consensus"
+  sentences that match the n-grams shared by many annotators, while a single human caption is idiosyncratic. Far
+  above the blind constant caption (CIDEr 0.04), as predicted.
+- H2.7 ✔ — my version is chosen (val CIDEr-D 0.731 vs 0.683). Test (used once, same ranking): 0.744 vs 0.701.
+- Not predicted: all three train curves drop sharply at the same point (~6.5k examples). Since the three runs share
+  the example order, it may be a property of that data segment rather than a "starts reading the image" moment;
+  not investigated further.

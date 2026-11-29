@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 2690.65it/s]
+[transformers] [1mSiglipVisionModel LOAD REPORT[0m from: google/siglip2-base-patch16-512
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+logit_bias                                                   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.head.bias                                         | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.head.weight                                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 2274.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2708.65it/s]
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+val {"n_images": 1014, "n_caption_tokens": 77915, "loss_true": 2.2014, "loss_other": 3.532, "loss_permute": 2.209, "loss_zeros": 3.0772, "loss_none": 3.6392, "gap_other": 1.3306, "gap_permute": 0.0076, "gap_zeros": 0.8758, "gap_none": 1.4378, "bleu4_true": 0.2807, "bleu1_true": 0.7146, "cider_true": 0.6829, "bp_true": 1.0, "len_ratio_true": 1.024, "mean_len_true": 11.2239, "bleu4_other": 0.0573, "bleu1_other": 0.4088, "cider_other": 0.0404, "bp_other": 1.0, "len_ratio_other": 1.0249, "mean_len_other": 11.2239, "bleu4_none": 0.0, "bleu1_none": 0.2253, "cider_none": 0.0012, "bp_none": 1.0, "len_ratio_none": 1.3906, "mean_len_none": 25.0, "eval_minutes": 6.0727}
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+test {"n_images": 1000, "n_caption_tokens": 76144, "loss_true": 2.188, "loss_other": 3.5519, "loss_permute": 2.1958, "loss_zeros": 3.0844, "loss_none": 3.6412, "gap_other": 1.3639, "gap_permute": 0.0078, "gap_zeros": 0.8964, "gap_none": 1.4532, "bleu4_true": 0.2838, "bleu1_true": 0.7133, "cider_true": 0.7014, "bp_true": 1.0, "len_ratio_true": 1.0161, "mean_len_true": 11.076, "bleu4_other": 0.0527, "bleu1_other": 0.4062, "cider_other": 0.0438, "bp_other": 1.0, "len_ratio_other": 1.0174, "mean_len_other": 11.076, "bleu4_none": 0.0, "bleu1_none": 0.2228, "cider_none": 0.0013, "bp_none": 1.0, "len_ratio_none": 1.4134, "mean_len_none": 25.0, "eval_minutes": 5.8367}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/52002 [00:00<?, ? examples/s]Generating train split:   2%|▏         | 1000/52002 [00:00<00:05, 8830.26 examples/s]Generating train split:  87%|████████▋ | 45000/52002 [00:00<00:00, 244739.70 examples/s]Generating train split: 100%|██████████| 52002/52002 [00:00<00:00, 222453.37 examples/s]
+text_kl {"kl_per_token": 0.0, "top1_agreement": 1.0, "exact_match": 1.0, "n_prompts": 200, "note": "LM frozen -> identical text behaviour"}

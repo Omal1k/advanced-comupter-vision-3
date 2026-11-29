@@ -12,9 +12,9 @@ data:
   images_dir: auto    # found under /kaggle/input (eeshawn/flickr30k)
   prompt: Describe this image in one sentence.
 train:
-  num_examples: 58000 # budget in (image, caption) examples, identical for all versions
+  num_examples: 55000 # budget in (image, caption) examples, identical for all versions (set in notebook 02)
   batch_size: 32
-  lr: 1.0e-3          # connector learning rate (selected on val, see notebook 02)
+  lr: 3.0e-3          # connector learning rate (selected on val among 3e-4, 1e-3, 3e-3; notebook 02)
   weight_decay: 0.0
   warmup_ratio: 0.03
   min_lr_ratio: 0.1   # cosine decay to 10% of the peak

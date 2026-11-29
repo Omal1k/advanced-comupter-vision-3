@@ -1,0 +1,3 @@
+step,examples,val_loss,elapsed_min
+0,0,nan,0.0
+200,6400,2.605246599174722,4.709931806723277

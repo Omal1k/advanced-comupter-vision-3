@@ -1,0 +1,38 @@
+seed: 0
+data_seed: 0
+model:
+  encoder: google/siglip2-base-patch16-512
+  lm: HuggingFaceTB/SmolLM2-360M-Instruct
+  connector:
+    type: ps_mlp
+    k: 4
+    hidden: 2048
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+data:
+  flickr_json: /kaggle/input/datasets/shtvkumar/karpathy-splits/dataset_flickr30k.json
+  images_dir: /kaggle/input/datasets/eeshawn/flickr30k/flickr30k_images
+  prompt: Describe this image in one sentence.
+train:
+  num_examples: 55000
+  batch_size: 32
+  lr: 0.001
+  lr_lora: 0.0002
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  min_lr_ratio: 0.1
+  grad_clip: 1.0
+  eval_every: 300
+  val_images: 1014
+  eval_batch_size: 64
+  num_workers: 3

@@ -1,0 +1,57 @@
+{
+  "chosen": "p2_mine",
+  "rule": "max val CIDEr-D, tie (<1 pt) -> min val loss",
+  "val": [
+    {
+      "version": "ablation (PS+MLP, conn. only)",
+      "loss": 2.19443,
+      "BLEU-4": 0.28913,
+      "CIDEr": 0.70357,
+      "gap other": 1.27111,
+      "gap permute": 0.00631,
+      "gap zeros": 0.84805,
+      "gap none": 1.44481,
+      "BLEU-4 other img": 0.05892,
+      "BLEU-4 no img": 0.0,
+      "len": 11.29487,
+      "text KL": 0.0,
+      "examples": 55000,
+      "GPU-min": 35.70063,
+      "trainable": "27.2M"
+    },
+    {
+      "version": "baseline (PS+linear, conn. only)",
+      "loss": 2.20145,
+      "BLEU-4": 0.28069,
+      "CIDEr": 0.68291,
+      "gap other": 1.33059,
+      "gap permute": 0.00756,
+      "gap zeros": 0.87575,
+      "gap none": 1.43779,
+      "BLEU-4 other img": 0.05732,
+      "BLEU-4 no img": 0.0,
+      "len": 11.22387,
+      "text KL": 0.0,
+      "examples": 55000,
+      "GPU-min": 34.60283,
+      "trainable": "11.8M"
+    },
+    {
+      "version": "mine (PS+MLP + LoRA)",
+      "loss": 2.09874,
+      "BLEU-4": 0.29665,
+      "CIDEr": 0.7306,
+      "gap other": 1.31729,
+      "gap permute": 0.00242,
+      "gap zeros": 0.89686,
+      "gap none": 0.73242,
+      "BLEU-4 other img": 0.05813,
+      "BLEU-4 no img": 0.10628,
+      "len": 11.83037,
+      "text KL": 0.27276,
+      "examples": 55000,
+      "GPU-min": 44.12351,
+      "trainable": "35.8M"
+    }
+  ]
+}

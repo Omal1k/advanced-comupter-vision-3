@@ -1,0 +1,20 @@
+{
+  "run": "p2_mine",
+  "num_examples": 55000,
+  "steps": 1719,
+  "batch_size": 32,
+  "train_gpu_minutes": 44.123511318365736,
+  "wall_minutes": 48.53749754826228,
+  "device": "Tesla T4",
+  "amp_dtype": "torch.float16",
+  "final_val_loss": 2.260583137839142,
+  "params": {
+    "encoder": 93520128,
+    "connector": 27159488,
+    "lm": 361821120,
+    "lora": 8683520,
+    "trainable": 35843008,
+    "total": 491184256,
+    "image_tokens": 64
+  }
+}

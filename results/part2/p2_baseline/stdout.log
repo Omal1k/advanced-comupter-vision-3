@@ -1,0 +1,160 @@
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 2457.49it/s]
+[transformers] [1mSiglipVisionModel LOAD REPORT[0m from: google/siglip2-base-patch16-512
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.head.bias                                         | UNEXPECTED |  | 
+text_model.head.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+logit_bias                                                   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 229/290 [00:00<00:00, 2285.96it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2346.62it/s]
+{"encoder": 93520128, "connector": 11796480, "lm": 361821120, "lora": 0, "trainable": 11796480, "total": 467137728, "image_tokens": 64}
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+step 0 val_loss 3.4851
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/data.py:75: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(img_u8).permute(2, 0, 1).float().div_(255.0)
+/kaggle/working/acv3/src/vlm/train.py:149: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step 20/1719 ex 640 loss 3.2117 lr 1.24e-03 1.1 min
+step 40/1719 ex 1280 loss 2.7541 lr 2.41e-03 1.5 min
+step 60/1719 ex 1920 loss 2.5950 lr 3.00e-03 1.9 min
+step 80/1719 ex 2560 loss 2.5024 lr 3.00e-03 2.3 min
+step 100/1719 ex 3200 loss 2.5164 lr 2.99e-03 2.7 min
+step 120/1719 ex 3840 loss 2.4762 lr 2.99e-03 3.1 min
+step 140/1719 ex 4480 loss 2.4674 lr 2.98e-03 3.5 min
+step 160/1719 ex 5120 loss 2.4879 lr 2.97e-03 4.0 min
+step 180/1719 ex 5760 loss 2.4159 lr 2.96e-03 4.4 min
+step 200/1719 ex 6400 loss 2.3979 lr 2.95e-03 4.8 min
+step 220/1719 ex 7040 loss 2.4211 lr 2.93e-03 5.2 min
+step 240/1719 ex 7680 loss 2.3773 lr 2.92e-03 5.6 min
+step 260/1719 ex 8320 loss 2.3787 lr 2.90e-03 6.0 min
+step 280/1719 ex 8960 loss 2.3403 lr 2.88e-03 6.4 min
+step 300/1719 ex 9600 loss 2.3838 lr 2.85e-03 6.8 min
+step 300 val_loss 2.5183
+step 320/1719 ex 10240 loss 2.3800 lr 2.83e-03 7.7 min
+step 340/1719 ex 10880 loss 2.3996 lr 2.80e-03 8.1 min
+step 360/1719 ex 11520 loss 2.3792 lr 2.78e-03 8.5 min
+step 380/1719 ex 12160 loss 2.3727 lr 2.75e-03 9.0 min
+step 400/1719 ex 12800 loss 2.3199 lr 2.72e-03 9.4 min
+step 420/1719 ex 13440 loss 2.3654 lr 2.69e-03 9.7 min
+step 440/1719 ex 14080 loss 2.3349 lr 2.65e-03 10.2 min
+step 460/1719 ex 14720 loss 2.3995 lr 2.62e-03 10.6 min
+step 480/1719 ex 15360 loss 2.2713 lr 2.58e-03 11.0 min
+step 500/1719 ex 16000 loss 2.3393 lr 2.55e-03 11.4 min
+step 520/1719 ex 16640 loss 2.2882 lr 2.51e-03 11.8 min
+step 540/1719 ex 17280 loss 2.2890 lr 2.47e-03 12.2 min
+step 560/1719 ex 17920 loss 2.3082 lr 2.43e-03 12.6 min
+step 580/1719 ex 18560 loss 2.2853 lr 2.38e-03 13.0 min
+step 600/1719 ex 19200 loss 2.3116 lr 2.34e-03 13.4 min
+step 600 val_loss 2.4484
+step 620/1719 ex 19840 loss 2.2605 lr 2.30e-03 14.3 min
+step 640/1719 ex 20480 loss 2.2639 lr 2.25e-03 14.7 min
+step 660/1719 ex 21120 loss 2.3281 lr 2.21e-03 15.1 min
+step 680/1719 ex 21760 loss 2.2838 lr 2.16e-03 15.5 min
+step 700/1719 ex 22400 loss 2.2460 lr 2.11e-03 15.9 min
+step 720/1719 ex 23040 loss 2.2829 lr 2.06e-03 16.3 min
+step 740/1719 ex 23680 loss 2.2348 lr 2.01e-03 16.7 min
+step 760/1719 ex 24320 loss 2.2540 lr 1.96e-03 17.1 min
+step 780/1719 ex 24960 loss 2.2777 lr 1.92e-03 17.5 min
+step 800/1719 ex 25600 loss 2.2396 lr 1.87e-03 17.9 min
+step 820/1719 ex 26240 loss 2.2603 lr 1.81e-03 18.3 min
+step 840/1719 ex 26880 loss 2.2637 lr 1.76e-03 18.8 min
+step 860/1719 ex 27520 loss 2.2525 lr 1.71e-03 19.2 min
+step 880/1719 ex 28160 loss 2.2993 lr 1.66e-03 19.6 min
+step 900/1719 ex 28800 loss 2.2454 lr 1.61e-03 20.0 min
+step 900 val_loss 2.4217
+step 920/1719 ex 29440 loss 2.1830 lr 1.56e-03 20.9 min
+step 940/1719 ex 30080 loss 2.2037 lr 1.51e-03 21.3 min
+step 960/1719 ex 30720 loss 2.2048 lr 1.46e-03 21.7 min
+step 980/1719 ex 31360 loss 2.2189 lr 1.41e-03 22.1 min
+step 1000/1719 ex 32000 loss 2.2170 lr 1.36e-03 22.5 min
+step 1020/1719 ex 32640 loss 2.2187 lr 1.31e-03 22.9 min
+step 1040/1719 ex 33280 loss 2.2029 lr 1.26e-03 23.3 min
+step 1060/1719 ex 33920 loss 2.1775 lr 1.21e-03 23.7 min
+step 1080/1719 ex 34560 loss 2.2107 lr 1.17e-03 24.1 min
+step 1100/1719 ex 35200 loss 2.1953 lr 1.12e-03 24.5 min
+step 1120/1719 ex 35840 loss 2.2045 lr 1.07e-03 24.9 min
+step 1140/1719 ex 36480 loss 2.2405 lr 1.03e-03 25.3 min
+step 1160/1719 ex 37120 loss 2.2309 lr 9.82e-04 25.7 min
+step 1180/1719 ex 37760 loss 2.2150 lr 9.38e-04 26.1 min
+step 1200/1719 ex 38400 loss 2.1903 lr 8.95e-04 26.5 min
+step 1200 val_loss 2.3902
+step 1220/1719 ex 39040 loss 2.1816 lr 8.54e-04 27.5 min
+step 1240/1719 ex 39680 loss 2.2534 lr 8.13e-04 27.9 min
+step 1260/1719 ex 40320 loss 2.1923 lr 7.74e-04 28.3 min
+step 1280/1719 ex 40960 loss 2.2032 lr 7.36e-04 28.7 min
+step 1300/1719 ex 41600 loss 2.1992 lr 6.99e-04 29.1 min
+step 1320/1719 ex 42240 loss 2.1460 lr 6.64e-04 29.5 min
+step 1340/1719 ex 42880 loss 2.1508 lr 6.30e-04 29.9 min
+step 1360/1719 ex 43520 loss 2.1657 lr 5.97e-04 30.3 min
+step 1380/1719 ex 44160 loss 2.1300 lr 5.66e-04 30.7 min
+step 1400/1719 ex 44800 loss 2.1356 lr 5.36e-04 31.1 min
+step 1420/1719 ex 45440 loss 2.2014 lr 5.08e-04 31.5 min
+step 1440/1719 ex 46080 loss 2.2070 lr 4.82e-04 31.9 min
+step 1460/1719 ex 46720 loss 2.1461 lr 4.57e-04 32.3 min
+step 1480/1719 ex 47360 loss 2.2110 lr 4.34e-04 32.7 min
+step 1500/1719 ex 48000 loss 2.1989 lr 4.13e-04 33.1 min
+step 1500 val_loss 2.3789
+step 1520/1719 ex 48640 loss 2.1726 lr 3.94e-04 34.1 min
+step 1540/1719 ex 49280 loss 2.1675 lr 3.76e-04 34.5 min
+step 1560/1719 ex 49920 loss 2.1318 lr 3.60e-04 34.9 min
+step 1580/1719 ex 50560 loss 2.1989 lr 3.46e-04 35.3 min
+step 1600/1719 ex 51200 loss 2.1305 lr 3.34e-04 35.7 min
+step 1620/1719 ex 51840 loss 2.1568 lr 3.23e-04 36.1 min
+step 1640/1719 ex 52480 loss 2.1543 lr 3.15e-04 36.5 min
+step 1660/1719 ex 53120 loss 2.1861 lr 3.08e-04 36.9 min
+step 1680/1719 ex 53760 loss 2.2298 lr 3.04e-04 37.3 min
+step 1700/1719 ex 54400 loss 2.1730 lr 3.01e-04 37.7 min
+step 1719/1719 ex 55000 loss 2.2122 lr 3.00e-04 38.0 min
+step 1719 val_loss 2.3668
+{
+  "run": "p2_baseline",
+  "num_examples": 55000,
+  "steps": 1719,
+  "batch_size": 32,
+  "train_gpu_minutes": 34.60282991727193,
+  "wall_minutes": 38.59900634686152,
+  "device": "Tesla T4",
+  "amp_dtype": "torch.float16",
+  "final_val_loss": 2.3667643749331844,
+  "params": {
+    "encoder": 93520128,
+    "connector": 11796480,
+    "lm": 361821120,
+    "lora": 0,
+    "trainable": 11796480,
+    "total": 467137728,
+    "image_tokens": 64
+  }
+}
