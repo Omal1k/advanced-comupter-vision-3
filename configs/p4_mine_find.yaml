@@ -1,0 +1,38 @@
+# Part 4, run 3: my best Part 2 model on the find task only (same steps as run 1).
+# Recipe shared by all Part 4 runs: frozen encoder, connector keeps training, fresh LoRA r=16 on the 7 LM
+# projections (my Part 2 LoRA is merged into the LM first), mixed batches 16 find / 8 describe / 8 scene,
+# loss = mean over examples of the per-token mean, same example schedule for both 3-task runs.
+# LRs are fixed (no val sweep, time budget): connector continues at the LR where Part 2 ended (1e-4),
+# LoRA at the Part 2 LoRA LR (2e-4).
+seed: 0
+data_seed: 0
+model:
+  kind: mine
+  init_run: results/part2/p2_mine
+  weights: auto            # results/part2/p2_mine/trainable.pt, else /kaggle/input/**/p2_mine/trainable.pt
+  lora: {r: 16, alpha: 32, dropout: 0.05}
+data:
+  flickr_json: auto
+  images_dir: auto
+train:
+  tasks: {find: 1.0}
+  num_examples: 40000
+  batch_size: 32
+  lr_connector: 1.0e-4
+  lr_lora: 2.0e-4
+  warmup_ratio: 0.03
+  min_lr_ratio: 0.1
+  grad_clip: 1.0
+  n_evals: 4               # validations on the val subset; the best find Acc@0.5 checkpoint is kept
+  num_workers: 3
+eval:
+  val_images: 200          # val subset for checkpoint selection (first 200 val images)
+  val_objects: 128
+  batch_size: 64
+  max_new_tokens: {find: 24, describe: 20, scene: 40}
+  n_log_images: 8
+  forgetting_splits: [val]
+  before_metrics: results/part2/p2_mine/metrics_val.json
+wandb:
+  project: acv-a3-vlm
+  name: p4_mine_find

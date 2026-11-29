@@ -36,6 +36,15 @@ class ReadyVLM(L.LightningModule):
         self.max_new_tokens = max_new_tokens
         self.split, self.items = None, None
 
+    def setup_device(self, device):
+        self.to(device)
+        return self
+
+    def train(self, mode: bool = True):
+        super().train(mode)
+        self.m.vision_encoder.eval()
+        return self
+
     def param_report(self) -> dict:
         def count(module):
             return sum(p.numel() for p in module.parameters())
@@ -86,7 +95,6 @@ class ReadyVLM(L.LightningModule):
             emb = emb.masked_scatter(mask.unsqueeze(-1), x.to(emb.dtype))
         return emb
 
-    @torch.no_grad()
     def forward(self, batch, feats=None, corruption=None, reduction="per_example"):
         h, _ = self.m.decoder(self.embeds(batch, feats, corruption))
         labels = batch["labels"].to(self.device)[:, 1:]

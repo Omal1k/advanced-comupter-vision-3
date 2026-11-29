@@ -11,3 +11,4 @@ __pycache__/
 # nanoVLM code (cloned by scripts/kaggle_part3.sh) and wandb run dirs
 external/
 wandb/
+cache/
