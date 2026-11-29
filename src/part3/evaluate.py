@@ -30,8 +30,8 @@ def make_logger(cfg: dict, out: Path, enabled: bool):
             from kaggle_secrets import UserSecretsClient
 
             os.environ["WANDB_API_KEY"] = UserSecretsClient().get_secret("WANDB_API_KEY")
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"WANDB_API_KEY not found ({e}): wandb runs OFFLINE", flush=True)
     return WandbLogger(project=cfg["wandb"]["project"], name=cfg["wandb"]["name"], save_dir=str(out),
                        offline=not os.environ.get("WANDB_API_KEY"), config=cfg)
 
