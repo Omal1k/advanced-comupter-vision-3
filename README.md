@@ -35,7 +35,8 @@ HYPOTHESES.md          hypotheses committed before every block of experiments
 Reproduce: `pytest -q tests`; Part 1 = notebook 01 (CPU, internet for the HF RefCOCO mirror); Part 2 = notebook 02
 on 2×T4, or any single run with `python -m vlm.train --config configs/p2_mine.yaml --out results/part2/p2_mine
 --set train.num_examples=<budget> train.lr=<lr>` followed by `python -m vlm.evaluate --run-dir ...`. Every run saves
-its resolved config, logs, trainable weights (`trainable.pt`, not in git), metrics and per-example predictions.
+its resolved config, logs, trainable weights (`trainable.pt`, not in git; the chosen Part 2 model's is in the release
+`part2-checkpoint`, see below), metrics and per-example predictions.
 Kaggle datasets: `eeshawn/flickr30k` (images), `shtvkumar/karpathy-splits` (Karpathy json for Flickr30k and COCO),
 `jeffaudi/coco-2014-dataset-for-yolov3` (COCO 2014 instances, for counting same-category objects).
 
@@ -173,8 +174,13 @@ leave-one-out 0.186 / 0.650.
 
 ### Choice on val
 Rule fixed before the runs: highest val CIDEr-D (ties < 1 point → lower val loss). **Chosen: mine (PS + MLP + LoRA)**,
-val CIDEr-D 0.731 vs 0.683 (test, used once: 0.744 vs 0.701). The trainable weights are kept as an output of the
-Kaggle kernel `acv3-part2-align` (`results/part2/p2_mine/trainable.pt`) for the fine-tuning in Part 4.
+val CIDEr-D 0.731 vs 0.683 (test, used once: 0.744 vs 0.701). Its trainable weights (connector + LoRA, 144 MB) are
+attached to the GitHub release [`part2-checkpoint`](https://github.com/Omal1k/advanced-comupter-vision-3/releases/tag/part2-checkpoint)
+for the fine-tuning in Part 4:
+
+```bash
+wget -q -O results/part2/p2_mine/trainable.pt https://github.com/Omal1k/advanced-comupter-vision-3/releases/download/part2-checkpoint/p2_mine_trainable.pt
+```
 
 ![examples](results/part2/figures/examples_val.png)
 
