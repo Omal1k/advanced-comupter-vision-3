@@ -60,50 +60,53 @@ def load_model(run_dir, device=None) -> tuple[VLM, dict]:
 
 
 @torch.no_grad()
-def evaluate_split(model: VLM, items: list[dict], prompt: str, batch_size: int = 32, num_workers: int = 2,
-                   max_new_tokens: int = 40, gen_conditions=GEN_CONDITIONS) -> tuple[dict, list[dict]]:
-    rows = np.array([(i, 0) for i in range(len(items))])
-    loader = make_loader(items, rows, model.image_size, batch_size, num_workers)
-    zero_feats = model.encode_images(torch.zeros(1, 3, model.image_size, model.image_size))
-    sums = {c: 0.0 for c in LOSS_CONDITIONS}
+def evaluate_batch(model, pv, idx, items: list[dict], prompt: str, zero_feats, sums: dict,
+                   max_new_tokens: int = 40, gen_conditions=GEN_CONDITIONS) -> tuple[list[dict], int]:
+    """One batch of images: per-example losses under every visual-gap condition and greedy captions.
+    Adds the summed token losses to `sums` in place; returns the per-example records and the token count."""
+    assert len(idx) > 1, "'another image' needs at least 2 images per batch"
+    feats = model.encode_images(pv)
+    zf = zero_feats.expand(len(idx), -1, -1)
+    ex_loss = {c: np.zeros(len(idx)) for c in LOSS_CONDITIONS}
+    ex_tok = np.zeros(len(idx))
     cnt = 0
-    preds = []
-    for pv, idx in loader:
-        assert len(idx) > 1, "'another image' needs at least 2 images per batch"
-        feats = model.encode_images(pv)
-        zf = zero_feats.expand(len(idx), -1, -1)
-        ex_loss = {c: np.zeros(len(idx)) for c in LOSS_CONDITIONS}
-        ex_tok = np.zeros(len(idx))
-        for c in range(5):
-            caps = [items[i]["captions"][c] for i, _ in idx]
-            b = model.collate([model.encode_example(prompt, t) for t in caps])
-            b0 = model.collate([model.encode_example(prompt, t, with_image=False) for t in caps])
-            for cond in LOSS_CONDITIONS:
-                if cond == "none":
-                    s, k = model(b0, reduction="per_example")
-                elif cond == "zeros":
-                    s, k = model(b, feats=zf, reduction="per_example")
-                else:
-                    s, k = model(b, feats=feats, corruption=None if cond == "true" else cond,
-                                 reduction="per_example")
-                ex_loss[cond] += s.cpu().numpy()
-                sums[cond] += s.sum().item()
-            ex_tok += k.cpu().numpy()
-            cnt += int(k.sum())
-        gen = {}
-        g = model.collate([model.encode_example(prompt, None) for _ in idx], side="left")
-        g0 = model.collate([model.encode_example(prompt, None, with_image=False) for _ in idx], side="left")
-        for cond in gen_conditions:
+    for c in range(5):
+        caps = [items[i]["captions"][c] for i, _ in idx]
+        b = model.collate([model.encode_example(prompt, t) for t in caps])
+        b0 = model.collate([model.encode_example(prompt, t, with_image=False) for t in caps])
+        for cond in LOSS_CONDITIONS:
             if cond == "none":
-                gen[cond] = model.generate(g0, max_new_tokens=max_new_tokens)
+                s, k = model(b0, reduction="per_example")
+            elif cond == "zeros":
+                s, k = model(b, feats=zf, reduction="per_example")
             else:
-                gen[cond] = model.generate(g, feats=feats, corruption=None if cond == "true" else cond,
-                                           max_new_tokens=max_new_tokens)
-        for j, (i, _) in enumerate(idx):
-            rec = {"image_id": items[i]["image_id"], "refs": items[i]["captions"]}
-            rec.update({f"pred_{c}": gen[c][j] for c in gen_conditions})
-            rec.update({f"loss_{c}": float(ex_loss[c][j] / ex_tok[j]) for c in LOSS_CONDITIONS})
-            preds.append(rec)
+                s, k = model(b, feats=feats, corruption=None if cond == "true" else cond,
+                             reduction="per_example")
+            ex_loss[cond] += s.cpu().numpy()
+            sums[cond] += s.sum().item()
+        ex_tok += k.cpu().numpy()
+        cnt += int(k.sum())
+    gen = {}
+    g = model.collate([model.encode_example(prompt, None) for _ in idx], side="left")
+    g0 = model.collate([model.encode_example(prompt, None, with_image=False) for _ in idx], side="left")
+    for cond in gen_conditions:
+        if cond == "none":
+            gen[cond] = model.generate(g0, max_new_tokens=max_new_tokens)
+        else:
+            gen[cond] = model.generate(g, feats=feats, corruption=None if cond == "true" else cond,
+                                       max_new_tokens=max_new_tokens)
+    preds = []
+    for j, (i, _) in enumerate(idx):
+        rec = {"image_id": items[i]["image_id"], "refs": items[i]["captions"]}
+        rec.update({f"pred_{c}": gen[c][j] for c in gen_conditions})
+        rec.update({f"loss_{c}": float(ex_loss[c][j] / ex_tok[j]) for c in LOSS_CONDITIONS})
+        preds.append(rec)
+    return preds, cnt
+
+
+def summarize(preds: list[dict], sums: dict, cnt: int, gen_conditions=GEN_CONDITIONS) -> dict:
+    """Split-level metrics: caption-token loss per condition, visual gaps, BLEU/CIDEr-D of the generated captions
+    (also adds the per-example CIDEr-D to every record)."""
     refs = [p["refs"] for p in preds]
     m = {"n_images": len(preds), "n_caption_tokens": cnt}
     for cond in LOSS_CONDITIONS:
@@ -116,7 +119,23 @@ def evaluate_split(model: VLM, items: list[dict], prompt: str, batch_size: int =
         for j, p in enumerate(preds):
             p[f"cider_{cond}"] = float(per[j])
         m.update({f"{k}_{cond}": v for k, v in cm.items()})
-    return m, preds
+    return m
+
+
+@torch.no_grad()
+def evaluate_split(model: VLM, items: list[dict], prompt: str, batch_size: int = 32, num_workers: int = 2,
+                   max_new_tokens: int = 40, gen_conditions=GEN_CONDITIONS) -> tuple[dict, list[dict]]:
+    rows = np.array([(i, 0) for i in range(len(items))])
+    loader = make_loader(items, rows, model.image_size, batch_size, num_workers)
+    zero_feats = model.encode_images(torch.zeros(1, 3, model.image_size, model.image_size))
+    sums = {c: 0.0 for c in LOSS_CONDITIONS}
+    cnt = 0
+    preds = []
+    for pv, idx in loader:
+        p, k = evaluate_batch(model, pv, idx, items, prompt, zero_feats, sums, max_new_tokens, gen_conditions)
+        preds += p
+        cnt += k
+    return summarize(preds, sums, cnt, gen_conditions), preds
 
 
 def main():

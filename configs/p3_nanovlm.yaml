@@ -1,0 +1,24 @@
+# Part 3 - the ready model lusxvr/nanoVLM-460M-8k, evaluated without training on Flickr30k (same prompt and
+# metrics as Part 2). One 512x512 image, 64 image tokens, no image splitting.
+model:
+  repo_id: lusxvr/nanoVLM-460M-8k
+  nanovlm_dir: external/nanoVLM        # github.com/huggingface/nanoVLM, commit pinned in scripts/kaggle_part3.sh
+  lm: HuggingFaceTB/SmolLM2-360M-Instruct   # original LM, reference for text KL
+data:
+  flickr_json: auto
+  images_dir: auto
+  prompt: Describe this image in one sentence.
+eval:
+  batch_size: 32
+  num_workers: 3
+  max_new_tokens: 40
+  n_text_prompts: 200
+  text_max_new_tokens: 48
+compare:
+  part2_dir: results/part2
+clipscore:                # RefCLIPScore (Hessel et al. 2021): a CLIP that is not our encoder
+  model: openai/clip-vit-base-patch32
+  batch_size: 64
+wandb:
+  project: acv-a3-vlm
+  name: p3_nanovlm
